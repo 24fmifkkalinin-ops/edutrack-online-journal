@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="EduTrack — персональний онлайн-журнал для зручного відстеження оцінок і навчального поступу.">
+  <title>EduTrack — журнал успішності</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="EduTrack — на головну">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 22.5 13.2 15l4.4 4.3L26 10"/><path d="M19.5 10H26v6.5"/><circle cx="6" cy="22.5" r="2"/><circle cx="13.2" cy="15" r="2"/></svg></span>
+        <span class="brand-name">edu<span>track</span><small>навчальний простір</small></span>
+      </a>
+      <div class="side-label">РОБОЧИЙ ПРОСТІР</div>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <a href="#overview" class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>Огляд</a>
+        <a href="#grades" class="nav-link" data-view="grades"><span class="nav-icon">▤</span>Усі оцінки<span class="nav-count" id="nav-grade-count">0</span></a>
+        <a href="#subjects" class="nav-link" data-view="subjects"><span class="nav-icon">▦</span>Дисципліни</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="storage-dot"></span><div><strong>Особистий журнал</strong><small>Дані зберігаються на пристрої</small></div></div>
+        <button class="text-button" id="reset-demo"><span>↺</span> Відновити прикладові дані</button>
+        <div class="user-card"><div class="avatar">К</div><div><strong>Кирило Калінін</strong><small>Студент · 31ІСТ</small></div><span class="user-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><button class="icon-button menu-toggle" id="menu-toggle" aria-label="Відкрити меню">☰</button><div class="breadcrumbs"><span>Навчальний простір</span><b>/</b><strong id="breadcrumb-current">Огляд</strong></div><div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="icon-button" id="export-data" aria-label="Експортувати дані" title="Експортувати дані">⇧</button><button class="primary-button" id="add-grade-top"><span>＋</span> Додати оцінку</button></div></header>
+      <div class="page-wrap">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row"><div><div class="eyebrow"><span id="weekday-label"></span>, <span id="date-long"></span></div><h1>Твій навчальний ритм<span class="period">.</span></h1><p class="lead">Усі результати семестру — в одному зрозумілому місці.</p></div><div class="semester-pill"><span class="semester-dot"></span>Осінній семестр <b>2026</b></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-head"><span>Середній бал</span><span class="stat-icon blue">↗</span></div><div class="stat-value" id="stat-average">—</div><div class="stat-foot"><span class="trend-up">●</span> за всіма дисциплінами</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Отримано оцінок</span><span class="stat-icon violet">▤</span></div><div class="stat-value" id="stat-grade-count">0</div><div class="stat-foot">у поточному семестрі</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Дисципліни</span><span class="stat-icon mint">▦</span></div><div class="stat-value" id="stat-subject-count">0</div><div class="stat-foot">у твоєму журналі</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Найвищий бал</span><span class="stat-icon amber">✦</span></div><div class="stat-value" id="stat-highest">—</div><div class="stat-foot" id="stat-highest-subject">чекає на перший результат</div></article>
+          </div>
+          <div class="content-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h2>Динаміка успішності</h2><p>Середній бал за останні місяці</p></div><span class="chart-period">2026 <span>⌄</span></span></div><div class="chart-legend"><span><i></i>Середній бал</span><b id="chart-average">—</b></div><div class="chart-box" id="chart-box" aria-label="Графік середнього балу"></div></article>
+            <article class="panel subjects-panel"><div class="panel-heading"><div><h2>Мої дисципліни</h2><p>Результати за предметами</p></div><button class="quiet-link" data-go="subjects">Усі <span>→</span></button></div><div class="subject-list" id="overview-subjects"></div></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h2>Останні оцінки</h2><p>Щойно додані результати</p></div><button class="quiet-link" data-go="grades">Усі оцінки <span>→</span></button></div><div class="table-scroll"><table><thead><tr><th>Дисципліна</th><th>Робота</th><th>Дата</th><th>Бал</th><th></th></tr></thead><tbody id="recent-grades"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-grades"><div class="view-title-row"><div><div class="eyebrow">ЖУРНАЛ</div><h1>Усі оцінки<span class="period">.</span></h1><p class="lead">Переглядай і впорядковуй свої результати.</p></div><button class="primary-button" id="add-grade-list"><span>＋</span> Додати оцінку</button></div><article class="panel list-panel"><div class="filter-row"><label class="search-box"><span>⌕</span><input id="grade-search" type="search" placeholder="Пошук за дисципліною чи роботою…"></label><select id="grade-filter" aria-label="Фільтр за дисципліною"><option value="all">Усі дисципліни</option></select><select id="grade-sort" aria-label="Сортування"><option value="newest">Спочатку нові</option><option value="oldest">Спочатку старі</option><option value="high">Від найвищого бала</option><option value="low">Від найнижчого бала</option></select></div><div class="table-scroll"><table><thead><tr><th>Дисципліна</th><th>Робота</th><th>Дата</th><th>Бал</th><th>Примітка</th><th></th></tr></thead><tbody id="all-grades"></tbody></table></div><div class="empty-state hidden" id="grades-empty"><div>▤</div><strong>Оцінок поки немає</strong><span>Додай перший результат, щоб побачити його тут.</span></div></article></section>
+
+        <section class="view" id="view-subjects"><div class="view-title-row"><div><div class="eyebrow">НАВЧАННЯ</div><h1>Дисципліни<span class="period">.</span></h1><p class="lead">Поточний поступ у кожному предметі.</p></div><button class="primary-button" id="add-subject"><span>＋</span> Додати дисципліну</button></div><div class="subject-cards" id="subject-cards"></div></section>
+      </div>
+    </main>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+  <dialog id="grade-dialog" class="modal"><form method="dialog" id="grade-form"><div class="modal-head"><div><div class="eyebrow">НАВЧАЛЬНИЙ ЖУРНАЛ</div><h2 id="grade-dialog-title">Нова оцінка</h2></div><button class="icon-button close-button" value="cancel" aria-label="Закрити">×</button></div><input type="hidden" id="grade-id"><label>Дисципліна<select id="grade-subject" required></select></label><label>Назва роботи<input id="grade-title" required maxlength="80" placeholder="Наприклад, практична робота № 3"></label><div class="form-split"><label>Отриманий бал<input id="grade-score" type="number" min="0" max="100" step="0.5" required></label><label>Максимум балів<input id="grade-max" type="number" min="1" max="100" value="100" required></label></div><div class="form-split"><label>Тип роботи<select id="grade-type"><option>Практична</option><option>Лабораторна</option><option>Контрольна</option><option>Самостійна</option><option>Тест</option><option>Інше</option></select></label><label>Дата<input id="grade-date" type="date" required></label></div><label>Примітка <span class="optional">необов’язково</span><input id="grade-note" maxlength="140" placeholder="Короткий коментар"></label><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-grade">Скасувати</button><button type="submit" class="primary-button">Зберегти оцінку</button></div></form></dialog>
+  <dialog id="subject-dialog" class="modal"><form method="dialog" id="subject-form"><div class="modal-head"><div><div class="eyebrow">НАВЧАЛЬНИЙ ЖУРНАЛ</div><h2>Нова дисципліна</h2></div><button class="icon-button close-button" value="cancel" aria-label="Закрити">×</button></div><label>Назва дисципліни<input id="subject-name" required maxlength="60" placeholder="Наприклад, Вебтехнології"></label><label>Викладач <span class="optional">необов’язково</span><input id="subject-teacher" maxlength="60" placeholder="Ім’я та прізвище"></label><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-subject">Скасувати</button><button type="submit" class="primary-button">Додати дисципліну</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
